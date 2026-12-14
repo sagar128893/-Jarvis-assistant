@@ -82,7 +82,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
     }
 
     
-    }
+    
 private fun startListening() {
     if (checkSelfPermission(Manifest.permission.RECORD_AUDIO)
         != PackageManager.PERMISSION_GRANTED) {
