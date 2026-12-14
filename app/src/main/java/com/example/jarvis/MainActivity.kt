@@ -97,7 +97,31 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         }
         startActivityForResult(intent, requestSpeech)
     }
+private fun startListening() {
+    if (checkSelfPermission(Manifest.permission.RECORD_AUDIO)
+        != PackageManager.PERMISSION_GRANTED) {
+        requestPermissions(
+            arrayOf(Manifest.permission.RECORD_AUDIO),
+            requestAudio
+        )
+        return
+    }
 
+    val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+        putExtra(
+            RecognizerIntent.EXTRA_LANGUAGE_MODEL,
+            RecognizerIntent.LANGUAGE_MODEL_FREE_FORM
+        )
+        putExtra(RecognizerIntent.EXTRA_LANGUAGE, languageCode)
+        putExtra(RecognizerIntent.EXTRA_PROMPT, "JARVIS is listening")
+    }
+
+    try {
+        startActivityForResult(intent, requestSpeech)
+    } catch (e: Exception) {
+        status.text = "Voice recognition सुरू होत नाही"
+    }
+}
     @Deprecated("Activity result API kept minimal for starter compatibility")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
