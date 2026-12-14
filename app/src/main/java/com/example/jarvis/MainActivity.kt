@@ -81,21 +81,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         setContentView(layout)
     }
 
-    private fun startListening() {
-        if (!SpeechRecognizer.isRecognitionAvailable(this)) {
-            status.text = "Speech recognition is not available on this device"
-            return
-        }
-        if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
-            requestPermissions(arrayOf(Manifest.permission.RECORD_AUDIO), requestAudio)
-            return
-        }
-        val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
-            putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-            putExtra(RecognizerIntent.EXTRA_LANGUAGE, languageCode)
-            putExtra(RecognizerIntent.EXTRA_PROMPT, "JARVIS is listening")
-        }
-        startActivityForResult(intent, requestSpeech)
+    
     }
 private fun startListening() {
     if (checkSelfPermission(Manifest.permission.RECORD_AUDIO)
