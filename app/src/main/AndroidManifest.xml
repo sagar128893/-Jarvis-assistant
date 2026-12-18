@@ -4,7 +4,11 @@
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.INTERNET" />
 
-<queries>
+<queries> 
+<intent>
+    <action android:name="android.speech.action.RECOGNIZE_SPEECH" />
+</intent>
+
     <intent>
         <action android:name="android.speech.RecognitionService" />
     </intent>
